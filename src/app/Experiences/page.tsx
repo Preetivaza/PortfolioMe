@@ -1,5 +1,4 @@
 import React from "react";
-import { FaCode, FaLaptopCode } from "react-icons/fa";
 
 export default function Blog() {
   return (

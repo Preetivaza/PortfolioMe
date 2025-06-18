@@ -5,8 +5,6 @@ import {
   FaNodeJs,
   FaHtml5,
   FaCss3Alt,
-  FaDatabase,
-  FaGitAlt,
   FaGithub,
   FaJs,
 } from "react-icons/fa";
@@ -14,10 +12,10 @@ import {
   SiTailwindcss,
   SiMongodb,
   SiExpress,
-  SiTypescript,
-  SiFirebase,
   SiNextdotjs,
 } from "react-icons/si";
+
+import Image from "next/image";
 
 export default function About() {
   return (
@@ -29,17 +27,18 @@ export default function About() {
 
       {/* Profile Photo */}
       <div className="w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-[#b48cd6] shadow-lg mb-6">
-        <img
-          src="/your-photo.jpg" // <-- Replace with your actual image path
+        <Image
+          src="/bg.jpg" // Make sure this image exists in /public
           alt="Profile"
+          width={160}
+          height={160}
           className="w-full h-full object-cover"
         />
       </div>
 
-
       {/* Short Bio */}
       <p className="text-center text-lg md:text-xl max-w-3xl text-white/80 mb-10 leading-relaxed">
-        I'm a passionate{" "}
+        I&apos;m a passionate{" "}
         <span className="text-[#b48cd6] font-semibold">
           Full Stack Developer
         </span>{" "}
@@ -50,7 +49,6 @@ export default function About() {
 
       {/* Tech Stack Section */}
       <div className="p-6 md:p-10 rounded-xl max-w-5xl w-full">
-        <h2 className="text-2xl font-semibold text-[#b48cd6] text-center mb-2"></h2>
         <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-10 gap-20 place-items-center text-white text-sm">
           {[
             { icon: <FaReact />, label: "React", color: "#61DBFB" },
@@ -61,9 +59,7 @@ export default function About() {
             { icon: <FaHtml5 />, label: "HTML5", color: "#e34c26" },
             { icon: <FaCss3Alt />, label: "CSS3", color: "#264de4" },
             { icon: <FaJs />, label: "JavaScript", color: "#f0db4f" },
-
             { icon: <SiTailwindcss />, label: "Tailwind", color: "#38BDF8" },
-
             { icon: <FaGithub />, label: "GitHub", color: "#fff" },
           ].map((tech, i) => (
             <div

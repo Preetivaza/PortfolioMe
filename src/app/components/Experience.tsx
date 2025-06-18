@@ -8,7 +8,7 @@ export default function Experiences() {
         Experiences
       </h2>
 
-      <div className="flex flex-col gap-20 relative z-10">
+      <div className="flex flex-col gap-20 relative z-10 px-4 sm:px-8 md:px-20">
         {/* Right card */}
         <div className="flex justify-end relative">
           <div className="w-full md:w-1/2 relative px-6 md:px-0">

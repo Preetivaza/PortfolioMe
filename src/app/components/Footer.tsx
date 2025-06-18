@@ -14,10 +14,10 @@ export default function Footer() {
               href="/"
               className="text-lg font-bold text-white hover:underline"
             >
-              Preeti's Portfolio
+              Preeti&apos;s Portfolio
             </Link>
             <p className="text-sm text-white/70 mt-2">
-              © {new Date().getFullYear()} Preeti Vaza. All rights reserved.
+              Preeti Vaza. All rights reserved.
             </p>
           </div>
 
