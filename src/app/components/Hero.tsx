@@ -4,12 +4,13 @@ import { motion } from "framer-motion";
 import { fadeInUp } from "@/utils/animation";
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full min-h-screen pt-20 flex items-start px-8 md:px-32 overflow-hidden"
+      className="relative w-full min-h-screen pt-2 flex items-center px-8 md:px-32 overflow-hidden"
     >
       {/* ✅ Background Image */}
       <div
@@ -17,38 +18,70 @@ export default function Hero() {
         style={{ backgroundImage: "url('/bg.jpg')" }}
       />
 
-      {/* 🎯 Purple Line and Dot */}
-      <div className="hidden md:flex flex-col items-center ml-8 mr-10 mt-2 z-10">
-        <div className="w-6 h-6 rounded-full bg-[#a678c9] shadow-md" />
-        <div className="w-[4px] h-[200px] bg-gradient-to-b from-[#b48cd6] to-transparent" />
+      {/* Main Content Container - Grid Layout */}
+      <div className="relative z-2 w-full grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+        {/* Left Side - Text Content */}
+        <div className="flex items-start">
+          {/* 🎯 Purple Line and Dot */}
+          <div className="hidden md:flex flex-col items-center mr-6 mt-1">
+            <div className="w-6 h-6 rounded-full bg-[#a678c9] shadow-md" />
+            <div className="w-[4px] h-[200px] bg-gradient-to-b from-[#b48cd6] to-transparent" />
+          </div>
+
+          {/* ✨ Main Text */}
+          <div>
+            <motion.h1
+              {...fadeInUp}
+              transition={{ delay: 0.2 }}
+              className="text-white text-4xl md:text-6xl lg:text-7xl font-bold"
+            >
+              Hi, I&apos;m <span className="text-[#b48cd6]">Preeti Vaza</span>
+            </motion.h1>
+
+            <motion.p
+              {...fadeInUp}
+              transition={{ delay: 0.4 }}
+              className="mt-4 text-xl md:text-2xl text-white/80"
+            >
+              Frontend | Backend Web Developer
+            </motion.p>
+
+            <p className="text-gray-300 text-base md:text-lg mt-6 max-w-xl">
+              Building elegant and user-centric web solutions using the latest
+              technologies.
+            </p>
+          </div>
+        </div>
+
+        {/* Right Side - Profile Photo */}
+        <motion.div
+          initial={{ opacity: 0, x: 100 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.5, duration: 0.8 }}
+          className="flex justify-center md:justify-end"
+        >
+          <div className="relative">
+            {/* Outer glow ring */}
+            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-[#b48cd6] to-[#7c3aed] blur-2xl opacity-50 animate-pulse" />
+            
+            {/* Profile image container */}
+            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-[#b48cd6] shadow-2xl shadow-purple-500/50">
+              <Image
+                src="/preeti.jpeg"
+                alt="Preeti Vaza Profile"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+          </div>
+        </motion.div>
       </div>
 
-      {/* ✨ Main Text */}
-      <div className="z-10 mt-4">
-        <motion.h1
-          {...fadeInUp}
-          transition={{ delay: 0.2 }}
-          className="text-white text-5xl md:text-7xl font-bold"
-        >
-          Hi, I&apos;m <span className="text-[#b48cd6]">Preeti Vaza</span>
-        </motion.h1>
-
-        <motion.p
-          {...fadeInUp}
-          transition={{ delay: 0.4 }}
-          className="mt-4 text-2xl md:text-xl text-white/80"
-        >
-          Frontend | Backend Web Developer
-        </motion.p>
-
-        <p className="text-gray-400 text-xl mt-10">
-          Building elegant and user-centric web solutions using the latest
-          technologies.
-        </p>
-      </div>
+     
 
       {/* 🔗 Social Icons and CV Button at Bottom Center */}
-      <div className="absolute bottom-20 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-6 z-10">
+      <div className="absolute bottom-10 left-89 transform -translate-x-1/2 flex flex-col items-center gap-6 z-10">
         {/* Social Icons */}
         <div className="flex gap-6 mt-10 z-10">
           {[

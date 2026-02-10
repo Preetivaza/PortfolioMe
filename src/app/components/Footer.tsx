@@ -24,26 +24,27 @@ export default function Footer() {
           {/* Right Side - Social Icons */}
           <div className="flex justify-center space-x-6 text-2xl text-white/80">
             <Link
-              href="https://github.com/yourusername"
+              href="https://github.com/preetivaza"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors duration-300"
+              aria-label="GitHub Profile"
             >
               <FaGithub />
             </Link>
             <Link
-              href="https://linkedin.com/in/yourusername"
+              href="https://linkedin.com/in/preetivaza"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-white transition-colors duration-300"
+              aria-label="LinkedIn Profile"
             >
               <FaLinkedin />
             </Link>
             <Link
-              href="https://twitter.com/yourusername"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:preetivaza@gmail.com"
               className="hover:text-white transition-colors duration-300"
+              aria-label="Email Contact"
             >
               <FaTwitter />
             </Link>

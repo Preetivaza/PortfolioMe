@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #007AFF;
-  --color-secondary: #6B7280;
-  --color-dark: #1F2937;
-  --color-light: #F9FAFB;
-  --color-text: #000000;
-  --color-bg: #ffffff;
+  --color-primary: #b48cd6;
+  --color-secondary: #7c3aed;
+  --color-dark: #0f172a;
+  --color-light: #1e293b;
+  --color-text: #ffffff;
+  --color-bg: #0f172a;
 
   --font-sans: 'Inter', sans-serif;
 
@@ -16,6 +16,10 @@
 
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
 
 a {
   transition: all 0.2s ease;

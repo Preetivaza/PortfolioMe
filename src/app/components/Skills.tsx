@@ -69,7 +69,7 @@ export default function Skills() {
         {skillSections.map((section, idx) => (
           <div
             key={idx}
-            className="bg-white dark:bg-[#1a1a2e]/90 backdrop-blur-md p-6 rounded-lg shadow-md hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300"
+            className="bg-[#1a1a2e]/90 backdrop-blur-md p-6 rounded-lg shadow-md hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300"
           >
             {section.icon}
             <h3 className="text-xl font-semibold mb-4 text-[#b48cd6]">

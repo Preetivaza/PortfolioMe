@@ -31,7 +31,7 @@ export default function Education() {
         {educationItems.map((item, i) => (
           <div
             key={i}
-            className="relative bg-white dark:bg-[#1a1a2e]/90 backdrop-blur-md p-8 rounded-xl shadow-lg hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300"
+            className="relative bg-[#1a1a2e]/90 backdrop-blur-md p-8 rounded-xl shadow-lg hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300"
           >
             {/* Icon */}
             <div className="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#b48cd6] text-white p-3 rounded-full shadow-md">

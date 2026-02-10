@@ -49,6 +49,7 @@ import "./globals.css";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import { ThemeProvider } from "./context/ThemeContext";
 
 const geistSans = Geist({
@@ -62,8 +63,15 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Devfolio",
-  description: "Portfolio website",
+  title: "Preeti Vaza - Full Stack Developer | Next.js, React, Node.js",
+  description: "Portfolio of Preeti Vaza, a passionate Full Stack Developer specializing in modern web development with React, Next.js, Node.js, and MongoDB. View my projects, skills, and experience.",
+  keywords: "Full Stack Developer, Web Developer, React, Next.js, Node.js, MongoDB, TypeScript, Portfolio",
+  author: "Preeti Vaza",
+  openGraph: {
+    title: "Preeti Vaza - Full Stack Developer",
+    description: "Passionate Full Stack Developer building modern web solutions",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -74,12 +82,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} bg-white dark:bg-gray-900 text-gray-900 dark:text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} bg-[#0f172a] text-white`}
       >
         <ThemeProvider>
           <Navbar />
-          <main className="min-h-screen pt-24">{children}</main>
+          <main className="min-h-screen">{children}</main>
              <Footer />
+             <ScrollToTop />
         </ThemeProvider>
         
       </body>

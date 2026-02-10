@@ -4,7 +4,7 @@ import React from "react";
 export default function Experiences() {
   return (
     <section id="experiences" className="mb-16 relative">
-      <h2 className="text-4xl font-semibold mb-16 mt-40 text-center text-[#b48cd6]">
+      <h2 className="text-4xl font-semibold mb-16 mt-40 text-center text-[#c7a3ff]">
         Experiences
       </h2>
 
@@ -12,7 +12,7 @@ export default function Experiences() {
         {/* Right card */}
         <div className="flex justify-end relative">
           <div className="w-full md:w-1/2 relative px-6 md:px-0">
-            <div className="bg-white dark:bg-[#1a1a2e]/90 p-4 rounded-lg shadow-md hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300">
+            <div className="bg-[#1a1a2e]/90 p-4 rounded-lg shadow-md hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300">
               <h3 className="text-xl font-semibold mb-4 text-[#b48cd6] ml-2">
                 Computer Networking - Training
               </h3>
@@ -40,7 +40,7 @@ export default function Experiences() {
         <div className="flex justify-start relative">
           <div className="w-1/2 hidden md:block"></div>
           <div className="w-full md:w-1/2 relative px-4 md:px-0">
-            <div className="bg-white dark:bg-[#1a1a2e]/90 p-6 rounded-lg shadow-md hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300">
+            <div className="bg-[#1a1a2e]/90 p-6 rounded-lg shadow-md hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300">
               <h3 className="text-xl font-semibold mb-2 text-[#b48cd6] ml-2">
                 Android Developer Intern
               </h3>
@@ -65,7 +65,7 @@ export default function Experiences() {
         {/* Right card */}
         <div className="flex justify-end relative">
           <div className="w-full md:w-1/2 relative px-6 md:px-0">
-            <div className="bg-white dark:bg-[#1a1a2e]/90 p-6 rounded-lg shadow-md hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300">
+            <div className="bg-[#1a1a2e]/90 p-6 rounded-lg shadow-md hover:shadow-[0_0_20px_#b48cd6] hover:scale-[1.03] transition-all duration-300">
               <h3 className="text-xl font-semibold mb-4 text-[#b48cd6] ml-2">
                 Web Development Intern
               </h3>

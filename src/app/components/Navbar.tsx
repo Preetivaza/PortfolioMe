@@ -156,7 +156,10 @@ export default function Navbar() {
 
  const menuItems = [
    { href: "#home", label: "Home" },
-   { href: "#experiences", label: "Experiences" },
+   { href: "#about", label: "About" },
+   { href: "#skills", label: "Skills" },
+  //  { href: "#experiences", label: "Experiences" },
+   { href: "#education", label: "Education" },
    { href: "#projects", label: "Projects" },
    { href: "#contact", label: "Contact" },
  ];
@@ -166,9 +169,9 @@ export default function Navbar() {
   const hoverColor = "hover:text-[#b48cd6]";
 
   return (
-    <nav className="fixed w-full z-50 backdrop-blur-lg transition-all duration-300 bg-[#b48cd6]/10 border-b border-white/10">
+    <nav className="fixed w-full z-50 backdrop-blur-lg transition-all duration-300 bg-[#0f172a]/50 border-b border-[#b48cd6]/20 shadow-lg">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between h-22">
+        <div className="flex items-center justify-between h-20">
           <Link href="/" className={`text-2xl font-bold ${accentColor}`}>
             Portfolio
           </Link>
@@ -191,12 +194,12 @@ export default function Navbar() {
             })}
           </div> */}
 
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-6">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`text-xl font-semibold transition-colors text-gray-200 dark:text-gray-300 ${hoverColor}`}
+                className={`text-base font-medium transition-colors text-white ${hoverColor}`}
               >
                 {item.label}
               </Link>
@@ -219,7 +222,7 @@ export default function Navbar() {
 
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-2 space-y-2 pb-4">
+          <div className="md:hidden mt-2 space-y-2 pb-4 bg-[#0f172a]/95 backdrop-blur-lg rounded-lg">
             {menuItems.map((item) => {
               const isActive = pathname === item.href;
               return (
@@ -227,8 +230,8 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-4 py-2 rounded text-xl font-semibold hover:bg-gray-800 transition-colors ${
-                    isActive ? accentColor : "text-gray-200 dark:text-gray-300"
+                  className={`block px-4 py-2 rounded text-base font-medium hover:bg-[#b48cd6]/20 transition-colors ${
+                    isActive ? accentColor : "text-white"
                   }`}
                 >
                   {item.label}

@@ -19,22 +19,22 @@ import Image from "next/image";
 
 export default function About() {
   return (
-    <section className="min-h-screen bg-[#0f172a] text-white flex flex-col items-center justify-center px-6 md:px-20 py-16">
+    <section id="about" className="min-h-screen bg-[#0f172a] text-white flex flex-col items-center justify-center px-6 md:px-20 py-16">
       {/* Heading */}
       <h1 className="text-4xl md:text-5xl font-bold text-[#b48cd6] mb-6 text-center">
         About Me
       </h1>
 
-      {/* Profile Photo */}
+      {/* Profile Photo
       <div className="w-36 h-36 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-[#b48cd6] shadow-lg mb-6">
         <Image
-          src="/bg.jpg" // Make sure this image exists in /public
-          alt="Profile"
+          src="/Profile.png"
+          alt="Preeti Vaza Profile"
           width={160}
           height={160}
           className="w-full h-full object-cover"
         />
-      </div>
+      </div> */}
 
       {/* Short Bio */}
       <p className="text-center text-lg md:text-xl max-w-3xl text-white/80 mb-10 leading-relaxed">

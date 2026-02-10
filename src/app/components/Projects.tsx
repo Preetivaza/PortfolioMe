@@ -92,7 +92,7 @@ export default function Projects() {
         {projects.map((project) => (
           <article
             key={project.title}
-            className="bg-white/90 dark:bg-[#1a1a2e]/70 backdrop-blur-md rounded-lg shadow-md p-6 hover:shadow-xl transition-shadow duration-300"
+            className="bg-[#1a1a2e]/70 backdrop-blur-md rounded-lg shadow-md p-6 hover:shadow-xl transition-shadow duration-300"
           >
             {/* Project Image */}
             <div className="relative aspect-video mb-4 rounded-lg overflow-hidden">
