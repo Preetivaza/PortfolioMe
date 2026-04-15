@@ -1,234 +1,61 @@
 "use client";
-import {
-  FaEnvelope,
-  FaMapMarkerAlt,
-  FaPhone,
-  FaPaperPlane,
-} from "react-icons/fa";
-import { useState } from "react";
+import React from "react";
+import { motion } from "framer-motion";
+import { FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
+import { SiLeetcode, SiCodeforces } from "react-icons/si";
 
-export default function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<{
-    type: "success" | "error" | null;
-    message: string;
-  }>({ type: null, message: "" });
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    try {
-      // Create mailto link with form data
-      const subject = encodeURIComponent(
-        `Portfolio Contact: Message from ${formData.name}`
-      );
-      const body = encodeURIComponent(
-        `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}\n\n---\nSent from Portfolio Contact Form`
-      );
-      const mailtoLink = `mailto:preetivaza@gmail.com?subject=${subject}&body=${body}`;
-
-      // Open email client
-      window.location.href = mailtoLink;
-
-      // Show success message
-      setSubmitStatus({
-        type: "success",
-        message:
-          "Opening your email client... If it doesn't open automatically, please email me at preetivaza@gmail.com",
-      });
-
-      // Reset form after a delay
-      setTimeout(() => {
-        setFormData({ name: "", email: "", message: "" });
-        setSubmitStatus({ type: null, message: "" });
-        setIsSubmitting(false);
-      }, 3000);
-    } catch (error) {
-      console.error("Error:", error);
-      setSubmitStatus({
-        type: "error",
-        message: "Please email me directly at preetivaza@gmail.com",
-      });
-      setIsSubmitting(false);
-    }
-  };
-
+export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="bg-[#0f172a] text-white py-16 px-4 md:px-20"
-    >
-      <h2 className="text-3xl font-semibold text-center mb-12 text-[#b48cd6]">
-        Get In Touch
-      </h2>
-
-      <div className="flex flex-col md:flex-row gap-12 max-w-7xl mx-auto">
-        {/* Left - Contact Info */}
-        <div className="flex-1 space-y-6">
-          <ContactInfo
-            icon={<FaEnvelope />}
-            label="Email"
-            value="preetivaza@gmail.com"
-            link="mailto:preetivaza@gmail.com"
-          />
-          <ContactInfo
-            icon={<FaPhone />}
-            label="Phone"
-            value="+91 8200005913"
-            link="tel:+918200005913"
-          />
-          <ContactInfo
-            icon={<FaMapMarkerAlt />}
-            label="Location"
-            value="Ahmedabad, Gujarat, India"
-          />
+    <section id="contact" className="py-24 px-6 bg-slate-50 dark:bg-[#020617] border-t border-slate-200 dark:border-slate-900 transition-colors duration-300">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-16 relative z-10">
+          <motion.p
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-sm font-bold text-slate-500 uppercase tracking-[0.3em] mb-2"
+          >
+            Get in Touch
+          </motion.p>
+          <motion.h2 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-700 dark:text-slate-100 mb-4"
+          >
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">Contact</span>
+          </motion.h2>
+          <div className="w-16 h-1.5 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full" />
         </div>
 
-        {/* Right - Feedback Form */}
-        <div className="flex-1">
-          <h3 className="text-xl font-semibold mb-6 text-white">
-            Send Me a Message
-          </h3>
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div>
-              <label
-                htmlFor="contact-name"
-                className="block text-sm font-medium text-white/80 mb-1"
-              >
-                Your Name
-              </label>
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="John Doe"
-                required
-                disabled={isSubmitting}
-                className="w-full bg-[#2e2e3a] text-white p-3 rounded-md outline-none focus:ring-2 focus:ring-[#b48cd6] disabled:opacity-50 disabled:cursor-not-allowed"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="contact-email"
-                className="block text-sm font-medium text-white/80 mb-1"
-              >
-                Your Email
-              </label>
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="john@example.com"
-                required
-                disabled={isSubmitting}
-                className="w-full bg-[#2e2e3a] text-white p-3 rounded-md outline-none focus:ring-2 focus:ring-[#b48cd6] disabled:opacity-50 disabled:cursor-not-allowed"
-              />
-            </div>
-            <div>
-              <label
-                htmlFor="contact-message"
-                className="block text-sm font-medium text-white/80 mb-1"
-              >
-                Your Message
-              </label>
-              <textarea
-                id="contact-message"
-                name="message"
-                rows={5}
-                value={formData.message}
-                onChange={handleChange}
-                placeholder="Tell me what you think..."
-                required
-                disabled={isSubmitting}
-                className="w-full bg-[#2e2e3a] text-white p-3 rounded-md outline-none resize-none transition-all duration-300 hover:ring-2 hover:ring-[#b48cd6] focus:ring-2 focus:ring-[#b48cd6] disabled:opacity-50 disabled:cursor-not-allowed"
-              ></textarea>
-            </div>
-
-            {/* Status Message */}
-            {submitStatus.type && (
-              <div
-                className={`p-3 rounded-md text-sm ${
-                  submitStatus.type === "success"
-                    ? "bg-green-500/20 text-green-300 border border-green-500/30"
-                    : "bg-red-500/20 text-red-300 border border-red-500/30"
-                }`}
-              >
-                {submitStatus.message}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20">
+          <div className="space-y-8 flex flex-col justify-center">
+            <div className="space-y-6">
+              <a href="mailto:preetivaza@gmail.com" className="flex items-center gap-4 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-white transition-colors group p-4 bg-white dark:bg-slate-900/30 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/30 shadow-sm dark:shadow-none">
+                <FaEnvelope className="text-xl text-blue-600 dark:text-blue-400" />
+                <span className="font-medium">preetivaza@gmail.com</span>
+              </a>
+              <div className="flex gap-6 justify-center md:justify-start pt-4">
+                 <a href="https://github.com/Preetivaza" target="_blank" rel="noopener noreferrer" className="text-2xl text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="GitHub"><FaGithub /></a>
+                 <a href="https://www.linkedin.com/in/vazapreeti3015/" target="_blank" rel="noopener noreferrer" className="text-2xl text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="LinkedIn"><FaLinkedin /></a>
+                 <a href="https://leetcode.com/u/preeti_2930/" target="_blank" rel="noopener noreferrer" className="text-2xl text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="LeetCode"><SiLeetcode /></a>
+                 <a href="https://codeforces.com/profile/PewPreeiiee" target="_blank" rel="noopener noreferrer" className="text-2xl text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 transition-colors" title="Codeforces"><SiCodeforces /></a>
               </div>
-            )}
+            </div>
+          </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="bg-[#1a1a2e] hover:bg-[#b48cd6] text-white px-6 py-3 rounded-md text-lg font-semibold flex items-center justify-center gap-2 transition-all duration-300 transform hover:scale-105 border border-[#b48cd6] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 w-full md:w-auto"
-            >
-              {isSubmitting ? (
-                <>
-                  <span className="animate-spin">⏳</span>
-                  Opening Email...
-                </>
-              ) : (
-                <>
-                  Send Message <FaPaperPlane />
-                </>
-              )}
+          <form className="space-y-4">
+            <input type="text" placeholder="Name" className="w-full bg-white dark:bg-slate-900/50 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-3 outline-none focus:border-blue-500 dark:focus:border-blue-500/50 text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors shadow-sm dark:shadow-none" />
+            <input type="email" placeholder="Email" className="w-full bg-white dark:bg-slate-900/50 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-3 outline-none focus:border-blue-500 dark:focus:border-blue-500/50 text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors shadow-sm dark:shadow-none" />
+            <textarea placeholder="Message" rows={5} className="w-full bg-white dark:bg-slate-900/50 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-3 outline-none focus:border-blue-500 dark:focus:border-blue-500/50 text-slate-800 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors resize-none shadow-sm dark:shadow-none"></textarea>
+            <button className="group relative w-full py-4 bg-gradient-to-r from-blue-900 to-purple-800 text-white font-bold rounded-lg overflow-hidden transition-all hover:scale-[1.02] active:scale-[0.98] uppercase text-xs tracking-widest shadow-[0_0_20px_rgba(59,130,246,0.15)]">
+              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+              Send Message
             </button>
           </form>
         </div>
       </div>
     </section>
   );
-}
-
-function ContactInfo({
-  icon,
-  label,
-  value,
-  link,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  link?: string;
-}) {
-  const content = (
-    <div className="flex items-start gap-4 p-4 rounded-md transition-all duration-300 bg-[#b48cd6]/5 hover:bg-[#b48cd6]/20 hover:border-l-4 hover:border-[#b48cd6]">
-      <div className="bg-[#00eaff] text-black p-3 rounded-full text-xl">
-        {icon}
-      </div>
-      <div>
-        <h4 className="font-semibold text-white">{label}</h4>
-        <p className="text-white/70 text-sm">{value}</p>
-      </div>
-    </div>
-  );
-
-  if (link) {
-    return (
-      <a href={link} className="block hover:scale-[1.02] transition-transform">
-        {content}
-      </a>
-    );
-  }
-
-  return content;
 }

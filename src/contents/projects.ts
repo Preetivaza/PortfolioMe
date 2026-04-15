@@ -2,66 +2,39 @@ import { Project } from "@/types/index";
 
 export const projects: Project[] = [
   {
-    title: "E-commerce Platform",
+    title: "AgriSense",
     description:
-      "A full-stack e-commerce platform built with Next.js, TypeScript, and Tailwind CSS.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Stripe"],
-    githubLink: "https://github.com/Preetivaza/Next_JS_E_Commerce.git",
-    demoLink:
-      "https://next-js-e-commerce-git-main-preetis-projects-eaf4116f.vercel.app",
-    image: "/projects/e-commerce-website.png",
+      "Farmers struggle with unpredictable crop yields. AgriSense provides an AI platform to monitor soil health and predict optimal harvest times using real-time IoT data.",
+    technologies: ["React", "Node.js", "MongoDB", "Python", "Flask"],
+    githubLink: "https://github.com/Preetivaza/AgriSense",
+    demoLink: "#",
+    image: "/projects/agrisense.png",
   },
-  // {
-  //   title: "Task Management App",
-  //   description:
-  //     "A collaborative task management application with real-time updates.",
-  //   technologies: ["React", "Node.js", "MongoDB", "Socket.io"],
-  //   githubLink: "https://github.com",
-  //   demoLink: "https://demo.com",
-  //   image: "/projects/task-manager.webp",
-  // },
   {
-    title: "Portfolio Website",
+    title: "Sadak Suraksha",
     description:
-      "My personal portfolio website showcasing my projects and skills.",
-    technologies: ["Next.js", "Tailwind CSS", "Framer Motion"],
-    githubLink: "https://github.com",
-    demoLink: "https://demo.com",
-    image: "/projects/portfolio-website.jpg",
+      "Delayed emergency responses cause fatal delays on roads. This system centralizes accident reporting and congestion data to speed up rescue operations during critical hours.",
+    technologies: ["Next.js", "Tailwind CSS", "Firebase", "Maps API"],
+    githubLink: "https://github.com/Preetivaza/CVMU_HACKATHON",
+    demoLink: "#",
+    image: "/projects/sadak-suraksha.png",
   },
-  // {
-  //   title: "Blog Platform",
-  //   description:
-  //     "A blogging platform with user authentication and markdown support.",
-  //   technologies: ["Gatsby", "GraphQL", "Contentful"],
-  //   githubLink: "https://github.com",
-  //   demoLink: "https://demo.com",
-  //   image: "/projects/blog-website.jpeg",
-  // },
   {
-    title: "Weather App",
+    title: "DDANS - Disaster Duty",
     description:
-      "A weather application that provides real-time weather updates.",
-    technologies: ["React", "OpenWeatherMap API"],
-    githubLink: "https://github.com",
-    demoLink: "https://demo.com",
-    image: "/projects/weather-app.png",
+      "Manual coordination during disasters is chaotic and inefficient. DDANS automates personnel scheduling and resource allocation to ensure 24/7 disaster readiness.",
+    technologies: ["React", "Express", "PostgreSQL", "Redux"],
+    githubLink: "https://github.com/Preetivaza/DDANS",
+    demoLink: "#",
+    image: "/projects/ddans.png",
   },
- 
-  // {
-  //   title: "Recipe Finder",
-  //   description: "A recipe search application using the Edamam API.",
-  //   technologies: ["React", "Edamam API"],
-  //   githubLink: "https://github.com",
-  //   demoLink: "https://demo.com",
-  //   image: "/projects/recipe-finder.png",
-  // },
-  // {
-  //   title: "Expense Tracker",
-  //   description: "A personal finance tracker to manage expenses and income.",
-  //   technologies: ["React", "Firebase"],
-  //   githubLink: "https://github.com",
-  //   demoLink: "https://demo.com",
-  //   image: "/projects/expense-tracker.webp",
-  // },
+  {
+    title: "GearGuard Maintenance",
+    description:
+      "Industrial downtime costs millions due to reactive repairs. GearGuard offers predictive alerts and automated service schedules to keep machinery running smoothly.",
+    technologies: ["Next.js", "TypeScript", "Node.js", "Prisma"],
+    githubLink: "https://github.com/Preetivaza/GearGuard",
+    demoLink: "#",
+    image: "/projects/gearguard.png",
+  },
 ];
